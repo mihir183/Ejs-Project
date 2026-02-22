@@ -1,0 +1,25 @@
+{
+  "name": "ejs-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "watch:css": "tailwindcss -i ./Public/css/input.css -o ./Public/css/style.css --watch",
+    "build:css": "tailwindcss -i ./Public/css/input.css -o ./Public/css/style.css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.0",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14",
+    "tailwindcss": "^4.2.0"
+  }
+}

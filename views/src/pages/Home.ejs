@@ -1,0 +1,81 @@
+<%- include("../layout/headSection.ejs") %>
+    <%- include("../layout/header.ejs") %>
+
+        <main class="container mx-auto px-4 py-12">
+            <!-- Hero Section -->
+            <section class="text-center mb-20">
+                <div
+                    class="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wide uppercase bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20">
+                    Premium Experience
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 text-white font-outfit">
+                    Explore <span class="text-gradient">Our Community</span>
+                </h1>
+                <p class="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                    Discover modern profiles and connect with creators building the next generation of web applications.
+                </p>
+                <div class="mt-10 flex flex-wrap justify-center gap-4">
+                    <a href="/readmore"
+                        class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition-all shadow-lg shadow-indigo-600/25 active:scale-95">
+                        Get Started
+                    </a>
+                    <a href="/about"
+                        class="px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl transition-all border border-slate-700 active:scale-95">
+                        Learn More
+                    </a>
+                </div>
+            </section>
+
+            <!-- Users Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <% if (Array.isArray(allData)) { %>
+                    <% allData.forEach((user, index)=> { %>
+                        <div
+                            class="group glass rounded-3xl overflow-hidden hover:border-white/20 transition-all duration-500 hover:-translate-y-2">
+                            <% if (user.screenShot) { %>
+                                <div class="relative overflow-hidden aspect-[4/3]">
+                                    <img src="<%= user.screenShot %>"
+                                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                        alt="<%= user.name %>">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                                    </div>
+                                </div>
+                                <% } else { %>
+                                    <div class="aspect-[4/3] bg-slate-800 flex items-center justify-center">
+                                        <div
+                                            class="w-20 h-20 rounded-full bg-slate-700 flex items-center justify-center text-slate-500 font-bold text-3xl">
+                                            <%= user.name.charAt(0).toUpperCase() %>
+                                        </div>
+                                    </div>
+                                    <% } %>
+
+                                        <div class="p-8">
+                                            <div class="flex items-center justify-between mb-2">
+                                                <h3 class="text-2xl font-bold text-white font-outfit capitalize">
+                                                    <%= user.name %>
+                                                </h3>
+                                                <span class="text-slate-500 text-sm font-medium">ID: <%= user.id %>
+                                                </span>
+                                            </div>
+                                            <p class="text-slate-400 mb-6 line-clamp-2">
+                                                Creative professional passionate about minimalist design and
+                                                high-performance applications.
+                                            </p>
+                                            <a href="#"
+                                                class="inline-flex items-center text-indigo-400 font-semibold group-hover:text-indigo-300 transition-colors">
+                                                View Profile
+                                                <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"
+                                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                        </div>
+                        <% }) %>
+                            <% } %>
+            </div>
+        </main>
+
+        <%- include("../layout/footer.ejs") %>
